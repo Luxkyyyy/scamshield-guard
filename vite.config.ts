@@ -7,7 +7,7 @@ import { defineConfig, type Plugin } from "vite";
 // exactly like production (Netlify redirects /api/* -> /.netlify/functions/*).
 function analyzeApiPlugin(): Plugin {
   return {
-    name: "scamshield-analyze-api",
+    name: "blueguard-analyze-api",
     configureServer(server) {
       server.middlewares.use("/api/analyze", async (req, res) => {
         try {

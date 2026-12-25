@@ -3,7 +3,8 @@ import { z } from "zod";
 // Accept message OR image OR phone (at least one). Image is a base64 data URL.
 export const analysisInputSchema = z
   .object({
-    message: z.string().trim().max(12_000).optional().default(""),
+    // PDF mode extracts text locally and submits the text for risk analysis.
+    message: z.string().trim().max(50_000).optional().default(""),
     imageDataUrl: z
       .string()
       .regex(/^data:image\/(png|jpe?g|webp|gif);base64,/i, "Image must be a PNG, JPG, WEBP, or GIF data URL.")
@@ -45,5 +46,5 @@ export type HistoryEntry = ScamAnalysis & {
   id: string;
   input: string;
   createdAt: string;
-  kind: "message" | "url" | "image" | "phone";
+  kind: "message" | "url" | "image" | "pdf" | "phone";
 };

@@ -190,7 +190,7 @@ export default function App() {
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Could not read this PDF. Try another file.");
     } finally {
-      if (loadingTask) await loadingTask.destroy();
+      await loadingTask?.destroy().catch(() => undefined);
       setPdfParsing(false);
     }
   };
@@ -337,7 +337,7 @@ export default function App() {
             <img
               src="/blueguard-logo.png"
               alt="BlueGuard — AI-powered digital protection"
-              className="h-14 w-auto rounded-xl border border-primary/20 object-contain shadow-card"
+              className="h-10 w-auto rounded-lg border border-primary/20 object-contain shadow-card sm:h-12"
             />
           </a>
           <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">

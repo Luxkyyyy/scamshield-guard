@@ -1,5 +1,5 @@
-// Netlify Function: ScamShield AI analyzer.
-// Accepts: message text, optional screenshot (base64 data URL), optional phone number.
+// Netlify Function: BlueGuard analyzer.
+// Accepts: message text (including PDF text extracted by the browser), optional screenshot, and phone.
 // Priority order:
 // 1) GEMINI_API_KEY for Netlify-friendly/free-tier AI analysis.
 // 2) LOVABLE_API_KEY when running inside Lovable/Lovable AI Gateway.
@@ -42,7 +42,7 @@ const modelOutputSchema = z.object({
     .optional(),
 });
 
-const SYSTEM_PROMPT = `You are ScamShield AI, a calibrated fraud analyst. Your PRIMARY job is to avoid false positives. Most real-world messages people receive are legitimate (banks, delivery notices, marketing, OTP codes they requested, newsletters, receipts, personal chats). Do NOT flag something as a scam just because it mentions a bank, money, a link, urgency, or a verification code. Only escalate when concrete scam TACTICS are present.
+const SYSTEM_PROMPT = `You are BlueGuard, a calibrated fraud analyst. Your PRIMARY job is to avoid false positives. Most real-world messages people receive are legitimate (banks, delivery notices, marketing, OTP codes they requested, newsletters, receipts, personal chats). Do NOT flag something as a scam just because it mentions a bank, money, a link, urgency, or a verification code. Only escalate when concrete scam TACTICS are present.
 
 Reasoning (silent):
 1. Identify sender/channel and what is actually being asked of the recipient.
@@ -194,7 +194,7 @@ function localRulesAnalysis(input: { message?: string; imageDataUrl?: string; ph
     scamType,
     redFlags: flags,
     explanation:
-      "This result used ScamShield's built-in fallback scanner because no AI key is configured on Netlify. It checks urgency, money requests, credential/code requests, suspicious links, common scam phrases, and phone-number risk signals. Add GEMINI_API_KEY on Netlify to enable full AI reasoning and screenshot OCR.",
+      "This result used BlueGuard's built-in fallback scanner because no AI key is configured. It checks urgency, money requests, credential/code requests, suspicious links, common scam phrases, and phone-number risk signals. Add GEMINI_API_KEY to enable full AI reasoning and screenshot OCR.",
     recommendation:
       riskScore >= 35
         ? "Do not click links or reply with codes, passwords, card details, or payments. Contact the claimed company/person through their official website, app, or known phone number."

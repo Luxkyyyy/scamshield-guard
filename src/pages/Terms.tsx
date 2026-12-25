@@ -6,7 +6,7 @@ export default function Terms() {
       <section>
         <h2 className="text-xl font-semibold text-foreground">1. Acceptance of terms</h2>
         <p className="mt-3">
-          By using ScamShield AI (the "Service") you agree to these Terms of Service. If you do not
+          By using BlueGuard (the "Service") you agree to these Terms of Service. If you do not
           agree, do not use the Service.
         </p>
       </section>
@@ -14,8 +14,9 @@ export default function Terms() {
       <section>
         <h2 className="text-xl font-semibold text-foreground">2. What the Service does</h2>
         <p className="mt-3">
-          ScamShield analyzes user-submitted messages, URLs, phone numbers, and screenshots and
-          returns an AI-generated risk assessment. The output is decision support only — it is not
+          BlueGuard analyzes user-submitted messages, URLs, phone numbers, screenshots, and
+          selectable text extracted from PDFs, then returns a risk assessment. The output is decision
+          support only — it is not
           professional, legal, financial, or security advice, and it does not guarantee that a given
           message is or is not a scam.
         </p>
@@ -37,7 +38,7 @@ export default function Terms() {
         <h2 className="text-xl font-semibold text-foreground">4. Your content</h2>
         <p className="mt-3">
           You retain ownership of the content you submit. By submitting content you grant
-          ScamShield a limited licence to process it for the purpose of returning an analysis to
+          BlueGuard a limited licence to process it for the purpose of returning an analysis to
           you, as described in the Privacy Policy.
         </p>
       </section>
@@ -55,7 +56,7 @@ export default function Terms() {
       <section>
         <h2 className="text-xl font-semibold text-foreground">6. Limitation of liability</h2>
         <p className="mt-3">
-          To the maximum extent permitted by law, ScamShield and its operators are not liable for
+          To the maximum extent permitted by law, BlueGuard and its operators are not liable for
           any indirect, incidental, consequential, or punitive damages, or for any loss of data,
           profits, or business, arising from your use of, or inability to use, the Service.
         </p>
@@ -90,7 +91,7 @@ export default function Terms() {
       <section>
         <h2 className="text-xl font-semibold text-foreground">10. Governing law</h2>
         <p className="mt-3">
-          These Terms are governed by the laws of the jurisdiction in which the ScamShield operator
+          These Terms are governed by the laws of the jurisdiction in which the BlueGuard operator
           is established, without regard to conflict-of-laws principles.
         </p>
       </section>
@@ -98,7 +99,7 @@ export default function Terms() {
       <section>
         <h2 className="text-xl font-semibold text-foreground">11. Contact</h2>
         <p className="mt-3">
-          Questions? Reach out via the support channel listed on the ScamShield app.
+          Questions? Reach out via the support channel listed on the BlueGuard app.
         </p>
       </section>
     </LegalLayout>

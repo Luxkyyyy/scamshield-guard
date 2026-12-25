@@ -6,8 +6,8 @@ export default function Privacy() {
       <section>
         <h2 className="text-xl font-semibold text-foreground">1. Who we are</h2>
         <p className="mt-3">
-          ScamShield AI ("ScamShield", "we", "us") is a scam-detection tool that analyzes
-          user-submitted messages, URLs, phone numbers, and screenshots and returns a risk
+          BlueGuard ("we", "us") is a scam-detection tool that analyzes user-submitted messages,
+          URLs, phone numbers, screenshots, and PDFs and returns a risk
           assessment. This Privacy Policy explains what data we handle when you use the service.
         </p>
       </section>
@@ -16,7 +16,7 @@ export default function Privacy() {
         <h2 className="text-xl font-semibold text-foreground">2. Data we process</h2>
         <p className="mt-3">When you use the analyzer, we process:</p>
         <ul className="mt-3 list-disc space-y-2 pl-6">
-          <li>The content you submit (message text, URL, phone number, or screenshot).</li>
+          <li>The content you submit (message text, URL, phone number, screenshot, or PDF text).</li>
           <li>Basic request metadata (timestamp, IP address, user-agent) for abuse prevention.</li>
           <li>The analysis result returned by the AI model.</li>
         </ul>
@@ -38,8 +38,10 @@ export default function Privacy() {
         <h2 className="text-xl font-semibold text-foreground">4. Storage & retention</h2>
         <p className="mt-3">
           Submitted content is processed in-memory to generate the analysis and is not persisted in
-          a ScamShield database. Your recent analysis history is stored locally in your browser
-          (localStorage) and never leaves your device — clearing your browser storage removes it.
+          a BlueGuard database. For PDFs, selectable text is extracted locally in your browser
+          before that text is sent for analysis. Your recent analysis history is stored locally in
+          your browser (localStorage) and never leaves your device — clearing your browser storage
+          removes it.
         </p>
       </section>
 
@@ -56,7 +58,7 @@ export default function Privacy() {
       <section>
         <h2 className="text-xl font-semibold text-foreground">6. Cookies & tracking</h2>
         <p className="mt-3">
-          ScamShield does not set advertising cookies. We use only strictly necessary browser
+          BlueGuard does not set advertising cookies. We use only strictly necessary browser
           storage (localStorage) to remember your recent analyses on this device.
         </p>
       </section>
@@ -89,7 +91,7 @@ export default function Privacy() {
       <section>
         <h2 className="text-xl font-semibold text-foreground">10. Contact</h2>
         <p className="mt-3">
-          Questions about this policy? Contact the ScamShield team through the support channel
+          Questions about this policy? Contact the BlueGuard team through the support channel
           listed on the app.
         </p>
       </section>

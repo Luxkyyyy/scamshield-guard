@@ -1,4 +1,4 @@
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { ReactNode } from "react";
 
@@ -15,8 +15,8 @@ export function LegalLayout({
     <div className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border/70 bg-background/80 backdrop-blur-xl">
         <nav className="mx-auto flex h-16 max-w-4xl items-center justify-between px-5 lg:px-8">
-          <Link to="/" className="flex items-center gap-2 font-semibold">
-            <ShieldCheck className="size-5 text-primary" /> ScamShield AI
+          <Link to="/" className="flex items-center gap-2 font-semibold" aria-label="BlueGuard home">
+            <img src="/blueguard-logo.png" alt="BlueGuard" className="h-10 w-auto rounded-lg" />
           </Link>
           <Link
             to="/"
@@ -34,7 +34,7 @@ export function LegalLayout({
           {children}
         </div>
         <p className="mt-16 border-t border-border pt-6 text-xs text-muted-foreground">
-          This page is maintained by the ScamShield AI team. It describes the practices of this
+          This page is maintained by the BlueGuard team. It describes the practices of this
           application and is not legal advice.
         </p>
       </main>

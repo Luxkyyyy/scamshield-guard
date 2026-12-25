@@ -1,8 +1,10 @@
-# ScamShield AI
+# BlueGuard
 
-> AI-powered scam analysis for suspicious messages and URLs.
+> AI-powered digital protection for suspicious messages, links, screenshots, PDFs, and phone numbers.
 
-ScamShield AI helps people identify phishing, impersonation, fake banking alerts, investment fraud, and other social-engineering attacks before they act.
+BlueGuard helps people identify phishing, impersonation, fake banking alerts, investment fraud, and other social-engineering attacks before they act.
 
 ## Pages
-- [ScamShield AI Analyzer](/): Analyze suspicious content and review practical safety guidance.
+- [BlueGuard Analyzer](/): Analyze suspicious messages, URLs, screenshots, selectable PDF text, and phone numbers.
+- [Privacy Policy](/privacy): Review how submitted content is processed.
+- [Terms of Service](/terms): Review the service terms.
