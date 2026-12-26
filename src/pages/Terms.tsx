@@ -2,7 +2,7 @@ import { LegalLayout } from "./LegalLayout";
 
 export default function Terms() {
   return (
-    <LegalLayout title="Terms of Service" updated="July 14, 2026">
+    <LegalLayout title="Terms of Service" updated="December 25, 2026">
       <section>
         <h2 className="text-xl font-semibold text-foreground">1. Acceptance of terms</h2>
         <p className="mt-3">
@@ -16,8 +16,8 @@ export default function Terms() {
         <p className="mt-3">
           BlueGuard analyzes user-submitted messages, URLs, phone numbers, screenshots, and
           selectable text extracted from PDFs, then returns a risk assessment. The output is decision
-          support only — it is not
-          professional, legal, financial, or security advice, and it does not guarantee that a given
+          support only — it is not professional, legal, financial, or security advice, and it does
+          not guarantee that a given
           message is or is not a scam.
         </p>
       </section>

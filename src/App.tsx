@@ -276,7 +276,7 @@ export default function App() {
           (response.status === 404
             ? "Analyzer endpoint not found. On Netlify, redeploy so /api/analyze is available."
             : response.status === 413
-              ? "Screenshot too large. Try a smaller image."
+              ? "This file is too large for analysis. Try a smaller screenshot or PDF."
               : `Analysis failed (HTTP ${response.status}).`);
         throw new Error(msg);
       }

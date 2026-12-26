@@ -2,13 +2,13 @@ import { LegalLayout } from "./LegalLayout";
 
 export default function Privacy() {
   return (
-    <LegalLayout title="Privacy Policy" updated="July 14, 2026">
+    <LegalLayout title="Privacy Policy" updated="December 25, 2026">
       <section>
         <h2 className="text-xl font-semibold text-foreground">1. Who we are</h2>
         <p className="mt-3">
           BlueGuard ("we", "us") is a scam-detection tool that analyzes user-submitted messages,
-          URLs, phone numbers, screenshots, and PDFs and returns a risk
-          assessment. This Privacy Policy explains what data we handle when you use the service.
+          URLs, phone numbers, screenshots, and PDFs and returns a risk assessment. This Privacy
+          Policy explains what data we handle when you use the service.
         </p>
       </section>
 
@@ -75,7 +75,7 @@ export default function Privacy() {
       <section>
         <h2 className="text-xl font-semibold text-foreground">8. Children</h2>
         <p className="mt-3">
-          ScamShield is not directed to children under 13, and we do not knowingly collect data from
+          BlueGuard is not directed to children under 13, and we do not knowingly collect data from
           them.
         </p>
       </section>
