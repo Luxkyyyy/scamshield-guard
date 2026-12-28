@@ -157,6 +157,7 @@ export default function App() {
 
       const pages: string[] = [];
       let pagesRead = 0;
+      let extractedLength = 0;
       let truncated = false;
       for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
         const page = await pdf.getPage(pageNumber);
@@ -167,13 +168,23 @@ export default function App() {
           .replace(/\s+/g, " ")
           .trim();
         page.cleanup();
-        if (pageText) pages.push(`Page ${pageNumber}: ${pageText}`);
-        pagesRead = pageNumber;
-
-        if (pages.join("\n\n").length > MAX_PDF_TEXT_LENGTH) {
-          truncated = true;
-          break;
+        if (pageText) {
+          const pagePrefix = `Page ${pageNumber}: `;
+          const separatorLength = pages.length ? 2 : 0;
+          const remainingLength = MAX_PDF_TEXT_LENGTH - extractedLength - separatorLength;
+          if (remainingLength <= pagePrefix.length) {
+            truncated = true;
+            break;
+          }
+          const availablePageText = remainingLength - pagePrefix.length;
+          pages.push(`${pagePrefix}${pageText.slice(0, availablePageText)}`);
+          extractedLength += separatorLength + pagePrefix.length + Math.min(pageText.length, availablePageText);
+          if (pageText.length > availablePageText) {
+            truncated = true;
+            break;
+          }
         }
+        pagesRead = pageNumber;
       }
 
       const extractedText = pages.join("\n\n");
@@ -328,7 +339,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen overflow-hidden bg-background text-foreground">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background">
         <nav
           className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 lg:px-8"
           aria-label="Main navigation"
@@ -337,7 +348,7 @@ export default function App() {
             <img
               src="/blueguard-logo.png"
               alt="BlueGuard — AI-powered digital protection"
-              className="h-10 w-auto rounded-lg border border-primary/20 object-contain shadow-card sm:h-12"
+              className="h-10 w-auto object-contain sm:h-12"
             />
           </a>
           <div className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
@@ -962,7 +973,7 @@ export default function App() {
       <footer className="border-t border-border py-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <div className="flex items-center gap-2 font-semibold text-foreground">
-            <img src="/blueguard-logo.png" alt="BlueGuard" className="h-10 w-auto rounded-lg" />
+            <img src="/blueguard-logo.png" alt="BlueGuard" className="h-10 w-auto" />
           </div>
           <p className="text-center">Decision support, not a guarantee. When in doubt, verify independently.</p>
           <div className="flex items-center gap-5">

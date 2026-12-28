@@ -13,10 +13,10 @@ export function LegalLayout({
 }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border/70 bg-background/80 backdrop-blur-xl">
+      <header className="border-b border-border/70 bg-background">
         <nav className="mx-auto flex h-16 max-w-4xl items-center justify-between px-5 lg:px-8">
           <Link to="/" className="flex items-center gap-2 font-semibold" aria-label="BlueGuard home">
-            <img src="/blueguard-logo.png" alt="BlueGuard" className="h-10 w-auto rounded-lg" />
+            <img src="/blueguard-logo.png" alt="BlueGuard" className="h-10 w-auto" />
           </Link>
           <Link
             to="/"
